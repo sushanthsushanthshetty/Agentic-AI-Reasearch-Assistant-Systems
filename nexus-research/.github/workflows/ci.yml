@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          cd nexus-research
+          npm run install:all
+
+      - name: Lint
+        run: cd nexus-research && npm run lint
+
+      - name: Test
+        run: cd nexus-research && npm test
+
+      - name: Build
+        run: cd nexus-research && npm run build
+
+      - name: Audit
+        run: cd nexus-research && npm audit --omit=dev --audit-level=high

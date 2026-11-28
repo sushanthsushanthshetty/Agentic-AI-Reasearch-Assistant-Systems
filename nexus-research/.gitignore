@@ -1,0 +1,76 @@
+# Environment files
+.env
+.env.local
+*.env
+*.env.*
+
+# Secret files
+secrets.json
+secret*
+
+# Cryptographic keys and certificates
+*.key
+*.pem
+*.pfx
+*.p12
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Log files
+*.log
+logs/
+
+# IDE and Editor settings
+.vscode/
+.idea/
+*.code-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node.js
+node_modules/
+*.package-lock.json
+*.yarn-integrity
+
+# Cloud configuration
+.s3cfg
+
+# API keys and tokens
+github_token
+facebook_token
+
+# Build/output folders
+.target/
+build/
+dist/
+*.tsbuildinfo
+
+# Package manager
+*.nuget
+
+# Coverage
+coverage/
+*.lcov
+
+# Testing
+test-results/
+
+# Uploads and temp
+/uploads
+/tmp
+
+# Backup files
+*.bak
+*.backup
+*.orig

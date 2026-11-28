@@ -1,0 +1,16 @@
+{
+  "name": "nexus-research",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Nexus Research — Agentic AI Research Assistant",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "server": "cd server && npm run dev",
+    "client": "cd client && npm run dev",
+    "test": "npm run test --prefix client && npm run test --prefix server",
+    "install:all": "npm install && cd client && npm install && cd ../server && npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

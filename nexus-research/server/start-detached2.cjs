@@ -1,0 +1,10 @@
+const fs = require('fs');
+const path = require('path');
+const { spawn } = require('child_process');
+const logFile = path.join(__dirname, 'server-run.log');
+const log = fs.openSync(logFile, 'a');
+const child = spawn(process.execPath, ['app.js'], { cwd: __dirname, detached: true, stdio: ['ignore', log, log] });
+child.unref();
+fs.writeFileSync(path.join(__dirname, 'server.pid'), String(child.pid));
+console.log('STARTED pid=' + child.pid);
+setTimeout(() => process.exit(0), 500);
